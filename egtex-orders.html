@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <title>حجز الطلبات - مصنع Eg&Tex</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1a1a2e;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            overflow: hidden;
+            width: 100%;
+            min-width: 300px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            opacity: 0.9;
+        }
+
+        .form-container { 
+            padding: clamp(15px, 4vw, 30px); 
+        }
+
+        .section-title {
+            color: #f093fb;
+            border-bottom: 2px solid #f5576c;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+        }
+
+        .form-group { margin-bottom: clamp(15px, 3vw, 20px); }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #f093fb;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; 
+            padding: clamp(10px, 2.5vw, 12px); 
+            border: 2px solid #f5576c; 
+            border-radius: 8px; 
+            font-family: inherit; 
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            background: #0f0f1e;
+            color: white;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input:focus { 
+            border-color: #f093fb; 
+            outline: none; 
+            box-shadow: 0 0 10px rgba(240, 147, 251, 0.3); 
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-row { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: clamp(10px, 3vw, 15px); 
+        }
+
+        /* الأقسام المخفية حتى إدخال البيانات */
+        #priceResultArea, #shippingInfoArea {
+            display: none;
+            padding: clamp(12px, 3vw, 15px);
+            border-radius: 8px;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #priceResultArea { background: #2d1b69; border: 1px solid #f093fb; }
+        #shippingInfoArea { background: #1e3a2e; border: 1px solid #4ade80; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+            color: white; 
+            padding: clamp(12px, 3vw, 15px); 
+            border: none; 
+            border-radius: 8px;
+            font-size: clamp(1rem, 3vw, 1.2rem); 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: bold; 
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .submit-btn:hover { 
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%); 
+            transform: translateY(-2px); 
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4); 
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(240, 147, 251, 0.3);
+        }
+
+        .summary-box { 
+            background: linear-gradient(135deg, #2d1b69 0%, #1e3a2e 100%); 
+            padding: clamp(15px, 4vw, 20px); 
+            border-radius: 10px; 
+            border: 2px solid #f093fb; 
+            margin-top: 25px; 
+            display: none; 
+        }
+
+        .summary-item { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: clamp(6px, 2vw, 8px) 0; 
+            border-bottom: 1px dashed #f093fb; 
+            color: white;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 8px; }
+            .container { border-radius: 10px; }
+            .header { padding: 15px; }
+            .form-container { padding: 15px; }
+        }
+        
+        @media (max-width: 600px) { 
+            .form-row { grid-template-columns: 1fr; gap: 12px; }
+            .header { padding: 12px; }
+            .form-container { padding: 12px; }
+            body { padding: 5px; }
+        }
+        
+        @media (max-width: 480px) {
+            .container { border-radius: 8px; }
+            .header { padding: 10px; }
+            .form-container { padding: 10px; }
+            .form-group { margin-bottom: 12px; }
+        }
+        
+        @media (max-width: 360px) {
+            .container { min-width: 280px; }
+            .header { padding: 8px; }
+            .form-container { padding: 8px; }
+        }
+        
+        @media (min-width: 1200px) {
+            .container { max-width: 900px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>حجز طلب جديد</h1>
+        <p>مصنع Eg&Tex للملابس الجاهزة</p>
+    </div>
+
+    <div class="form-container">
+        <form id="orderForm">
+            <div class="section-title">1. بيانات الموديل</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>كود الموديل *</label>
+                    <input type="text" id="modelCode" placeholder="أدخل كود الموديل" oninput="calculateOrder()">
+                </div>
+                <div class="form-group">
+                    <label>الكمية *</label>
+                    <input type="number" id="quantity" placeholder="الكمية" min="1" oninput="calculateOrder()">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>اللون</label><input type="text" id="color" placeholder="مثلاً: أسود"></div>
+                <div class="form-group"><label>المقاس</label><input type="text" id="size" placeholder="مثلاً: XL"></div>
+            </div>
+
+            <div id="priceResultArea">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>إجمالي المنتجات</label>
+                        <span id="totalProductsVal" style="font-weight: bold; color: #f093fb;">-</span>
+                    </div>
+                    <div class="form-group">
+                        <label>مبلغ الحجز (يدفع الآن)</label>
+                        <span id="confirmAmountVal" style="font-weight: bold; color: #4ade80;">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title" style="margin-top: 30px;">2. بيانات العميل والتوصيل</div>
+            <div class="form-group">
+                <label>الاسم بالكامل (ثلاثي) *</label>
+                <input type="text" id="fullName" placeholder="أدخل اسمك بالكامل" oninput="checkCustomerInfo()">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>رقم الهاتف *</label>
+                    <input type="tel" id="phone" placeholder="01xxxxxxxxx" oninput="checkCustomerInfo()">
+                </div>
+                <div class="form-group">
+                    <label>العنوان بالتفصيل *</label>
+                    <input type="text" id="address" placeholder="المحافظة - المدينة - الشارع" oninput="checkCustomerInfo()">
+                </div>
+            </div>
+
+            <div id="shippingInfoArea">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>مصاريف الشحن</label>
+                        <input type="text" value="60 جنية" readonly style="background: #0f0f1e; font-weight: bold; color: #f093fb; border: 2px solid #f5576c;">
+                    </div>
+                    <div class="form-group">
+                        <label>مدة التوصيل</label>
+                        <input type="text" value="3 أيام عمل" readonly style="background: #0f0f1e; font-weight: bold; color: #f093fb; border: 2px solid #f5576c;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="finalSummary" class="summary-box"></div>
+
+            <button type="button" class="submit-btn" onclick="submitOrder()">تأكيد الطلب ودفع الحجز</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // قائمة أسعار الموديلات المعتمدة لديك
+    const modelPrices = { 
+        '0013': 280, 
+        '7400': 310, 
+        '0015': 150,
+        '0845': 320
+        // أضف باقي الأكواد هنا بنفس الطريقة
+    };
+    const shippingFee = 60;
+
+    function calculateOrder() {
+        const code = document.getElementById('modelCode').value.trim();
+        const qty = parseInt(document.getElementById('quantity').value) || 0;
+        const priceArea = document.getElementById('priceResultArea');
+
+        // لا يتم الحساب إلا إذا كان الكود موجوداً في قائمة الأسعار والكمية أكبر من صفر
+        if (modelPrices[code] && qty > 0) {
+            const unitPrice = modelPrices[code];
+            const total = unitPrice * qty;
+            let confirm;
+            
+            // قاعدة الحجز: أكثر من 800 يدفع 400، أقل يدفع النصف
+            if (total > 800) { confirm = 400; } 
+            else { confirm = total / 2; }
+
+            priceArea.style.display = 'block';
+            document.getElementById('totalProductsVal').innerText = total + " جنية";
+            document.getElementById('confirmAmountVal').innerText = confirm + " جنية";
+            updateFinalSummary();
+        } else {
+            // إخفاء السعر إذا كان الكود غير معروف أو الحقل فارغ
+            priceArea.style.display = 'none';
+            document.getElementById('finalSummary').style.display = 'none';
+        }
+    }
+
+    function checkCustomerInfo() {
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const shippingArea = document.getElementById('shippingInfoArea');
+
+        // إظهار بيانات الشحن فقط عند اكتمال البيانات
+        if (name.split(' ').length >= 2 && phone.length >= 11 && address.length >= 8) {
+            shippingArea.style.display = 'block';
+            updateFinalSummary();
+        } else {
+            shippingArea.style.display = 'none';
+            document.getElementById('finalSummary').style.display = 'none';
+        }
+    }
+
+    function updateFinalSummary() {
+        const priceArea = document.getElementById('priceResultArea');
+        const shippingArea = document.getElementById('shippingInfoArea');
+        const summaryBox = document.getElementById('finalSummary');
+
+        if (priceArea.style.display === 'block' && shippingArea.style.display === 'block') {
+            const totalProducts = parseInt(document.getElementById('totalProductsVal').innerText);
+            const confirmAmt = parseInt(document.getElementById('confirmAmountVal').innerText);
+            const remaining = (totalProducts + shippingFee) - confirmAmt;
+
+            summaryBox.style.display = 'block';
+            summaryBox.innerHTML = `
+                <h4 style="margin-bottom:10px;">ملخص الحساب النهائي:</h4>
+                <div class="summary-item"><span>إجمالي سعر المنتجات:</span> <span>${totalProducts} جنية</span></div>
+                <div class="summary-item"><span>مصاريف الشحن:</span> <span>${shippingFee} جنية</span></div>
+                <div class="summary-item"><span style="color: #f093fb;">مبلغ الحجز المسدد (الآن):</span> <span style="color:#4ade80; font-weight:bold;">-${confirmAmt} جنية</span></div>
+                <div class="summary-item" style="border:none; font-weight:bold; font-size:1.1em; color:#f5576c;">
+                    <span>المتبقي للمندوب عند الاستلام:</span> <span>${remaining} جنية</span>
+                </div>
+            `;
+        }
+    }
+
+    function submitOrder() {
+        if (document.getElementById('finalSummary').style.display === 'block') {
+            // جمع بيانات الطلب
+            const orderData = {
+                orderNumber: 'ORD' + Date.now(),
+                modelCode: document.getElementById('modelCode').value,
+                color: document.getElementById('color').value || 'غير محدد',
+                size: document.getElementById('size').value || 'غير محدد',
+                quantity: document.getElementById('quantity').value,
+                unitPrice: modelPrices[document.getElementById('modelCode').value] || 0,
+                totalAmount: parseInt(document.getElementById('totalProductsVal').innerText),
+                confirmationAmount: parseInt(document.getElementById('confirmAmountVal').innerText),
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                notes: '' // يمكن إضافة حقل ملاحظات لاحقاً
+            };
+            
+            // تحويل البيانات إلى URL parameters
+            const params = new URLSearchParams(orderData).toString();
+            
+            // الانتقال إلى صفحة الدفع مع البيانات
+            window.location.href = `egtex-payment.html?${params}`;
+        } else {
+            alert("يرجى إدخال كود موديل صحيح وإكمال كافة البيانات أولاً.");
+        }
+    }
+</script>
+
+</body>
+</html>
